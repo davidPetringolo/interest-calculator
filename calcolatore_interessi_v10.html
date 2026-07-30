@@ -1,0 +1,461 @@
+
+<style>
+:root{
+  --bg:#f5f4f1;--surface:#ffffff;--surface-2:#f0efe9;
+  --border:rgba(0,0,0,0.08);--border-strong:rgba(0,0,0,0.15);
+  --text-1:#111110;--text-2:#6b6a65;--text-3:#9b9a94;
+  --accent:#1a6ef5;--accent-bg:#eaf1ff;--accent-text:#1044a8;
+  --success:#0a7c3e;--success-bg:#e8f7ef;--success-text:#065c2d;
+  --warning:#b45309;--warning-bg:#fef3c7;--warning-border:#f59e0b;--warning-text:#92400e;
+  --summary-bg:#f0e6ff;--summary-text:#5b1fa8;--summary-border:#c084fc;
+  --disabled-text:#c0bfb8;
+  --month-end-bg:#eaf1ff;--month-end-text:#1044a8;
+  --tab-active-border:#111110;
+  --input-bg:#ffffff;--card-bg:#f0efe9;
+  --toggle-bg:#e2e1da;--toggle-thumb:#ffffff;--toggle-active:#1a6ef5;
+  --shadow:0 1px 3px rgba(0,0,0,0.07);
+}
+[data-theme="dark"]{
+  --bg:#111110;--surface:#1c1c1a;--surface-2:#242422;
+  --border:rgba(255,255,255,0.07);--border-strong:rgba(255,255,255,0.13);
+  --text-1:#f0efea;--text-2:#9b9a94;--text-3:#5c5b56;
+  --accent:#4d8ef7;--accent-bg:#0f1f3d;--accent-text:#7eb0ff;
+  --success:#34c472;--success-bg:#0a1f12;--success-text:#5ad68a;
+  --warning:#fbbf24;--warning-bg:#1c1200;--warning-border:#d97706;--warning-text:#fcd34d;
+  --summary-bg:#1e0a3c;--summary-text:#c084fc;--summary-border:#7c3aed;
+  --disabled-text:#3a3935;
+  --month-end-bg:#0f1f3d;--month-end-text:#7eb0ff;
+  --tab-active-border:#f0efea;
+  --input-bg:#242422;--card-bg:#242422;
+  --toggle-bg:#333330;--toggle-thumb:#f0efea;--toggle-active:#4d8ef7;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);}
+.root{background:var(--bg);font-family:-apple-system,'Inter','Helvetica Neue',sans-serif;color:var(--text-1);font-size:14px;line-height:1.5;padding:1.25rem;max-width:860px;margin:0 auto;}
+
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;gap:8px;flex-wrap:wrap;}
+.header-title{font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-3);}
+.header-toggles{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.toggle-group{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);cursor:pointer;user-select:none;}
+.toggle-track{width:34px;height:19px;border-radius:10px;background:var(--toggle-bg);position:relative;transition:background 0.2s;flex-shrink:0;}
+.toggle-track.on{background:var(--toggle-active);}
+.toggle-thumb{width:13px;height:13px;border-radius:50%;background:var(--toggle-thumb);position:absolute;top:3px;left:3px;transition:transform 0.2s;box-shadow:var(--shadow);}
+.toggle-track.on .toggle-thumb{transform:translateX(15px);}
+
+.landscape-banner{display:none;align-items:center;gap:10px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--accent-text);margin-bottom:1.25rem;}
+.banner-close{margin-left:auto;cursor:pointer;font-size:16px;color:var(--accent-text);background:none;border:none;line-height:1;padding:0 2px;}
+
+.controls{display:grid;gap:10px;margin-bottom:1.25rem;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3);}
+.field input{background:var(--input-bg);border:1px solid var(--border-strong);border-radius:8px;padding:9px 12px;font-size:14px;color:var(--text-1);outline:none;transition:border-color 0.15s;width:100%;-webkit-appearance:none;}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+
+/* label bisestile sotto il campo data */
+.field-hint{font-size:11px;margin-top:3px;color:var(--text-3);transition:color 0.2s;}
+.field-hint.bisestile{color:var(--warning);font-weight:600;}
+
+.cards{display:grid;gap:10px;margin-bottom:1.25rem;}
+.card{background:var(--card-bg);border-radius:10px;padding:12px 14px;}
+.card-period{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:9px;}
+.card-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;gap:6px;}
+.card-row+.card-row{border-top:1px solid var(--border);}
+.card-label{font-size:12px;color:var(--text-2);flex-shrink:0;}
+.card-value{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--text-1);text-align:right;}
+.card-value.netto{color:var(--success);}
+
+.note{font-size:12px;color:var(--text-2);background:var(--accent-bg);border-radius:8px;padding:12px 14px;border-left:3px solid var(--accent);margin-bottom:1rem;line-height:1.7;}
+.note p{margin:0;padding:2px 0;}
+.note p+p{margin-top:4px;padding-top:6px;border-top:1px solid rgba(26,110,245,0.15);}
+
+/* nota giorni */
+.note-giorni{font-size:12px;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:12px 14px;border-left:3px solid var(--border-strong);margin-bottom:1.5rem;line-height:1.7;}
+.note-giorni p{margin:0 0 4px;}
+.note-giorni .formule{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:6px 0 4px;font-size:11.5px;}
+.note-giorni .formule span{font-family:'Menlo','Courier New',monospace;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2px 7px;color:var(--text-1);}
+.note-giorni .bisestile-note{margin-top:6px;padding-top:6px;border-top:1px solid var(--border);}
+.note-giorni .leap-years{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.note-giorni .leap-tag{font-size:11px;font-weight:600;background:var(--warning-bg);border:1px solid var(--warning-border);color:var(--warning-text);border-radius:4px;padding:1px 7px;}
+
+.tab-bar{display:flex;border-bottom:1px solid var(--border-strong);margin-bottom:1.25rem;}
+.tab-btn{font-size:13px;font-weight:500;padding:8px 16px;border:none;background:none;color:var(--text-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 0.15s;white-space:nowrap;}
+.tab-btn.active{color:var(--text-1);border-bottom:2px solid var(--tab-active-border);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+.opt-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:1rem;font-size:12px;color:var(--text-2);line-height:1.6;}
+.opt-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;margin-top:3px;}
+
+.days-control{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;font-size:12px;color:var(--text-2);flex-wrap:wrap;}
+.days-control .dc-label{white-space:nowrap;}
+.days-control input[type=number]{width:64px;background:var(--input-bg);border:1px solid var(--border-strong);border-radius:6px;padding:5px 8px;font-size:13px;color:var(--text-1);outline:none;text-align:center;-webkit-appearance:none;}
+.days-control input[type=number]:focus{border-color:var(--accent);}
+.days-control input[type=number]:disabled{opacity:0.4;cursor:not-allowed;}
+.days-control .dc-hint{color:var(--text-3);font-size:11px;}
+.check-group{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;}
+.check-group input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;}
+.check-group label{font-size:12px;color:var(--text-2);cursor:pointer;}
+
+.month-tabs-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem;}
+.month-tab-btn{font-size:12px;font-weight:500;padding:5px 10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);cursor:pointer;border-radius:6px;transition:all 0.15s;-webkit-tap-highlight-color:transparent;}
+.month-tab-btn.active{background:var(--text-1);color:var(--bg);border-color:var(--text-1);}
+.month-tab-btn.disabled-month{opacity:0.3;cursor:default;}
+.month-panel{display:none;}
+.month-panel.active{display:block;}
+.month-heading{font-size:13px;font-weight:600;color:var(--text-1);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--border);}
+.table-wrap.scrollable-rows table{table-layout:fixed;width:100%;}
+.table-wrap.scrollable-rows thead{display:table;width:100%;table-layout:fixed;}
+.table-wrap.scrollable-rows tbody{display:block;overflow-y:auto;width:100%;}
+.table-wrap.scrollable-rows tbody tr{display:table;width:100%;table-layout:fixed;}
+
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-3);padding:9px 14px;background:var(--surface-2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody td{padding:8px 14px;color:var(--text-1);border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover:not(.disabled-row):not(.month-end-row):not(.highlight-row):not(.summary-row) td{background:var(--surface-2);}
+tr.disabled-row td{color:var(--disabled-text);}
+tr.month-end-row td{background:var(--month-end-bg);color:var(--month-end-text);font-weight:600;}
+tr.highlight-row td{background:var(--success-bg);color:var(--success-text);font-weight:600;}
+tr.summary-row td{background:var(--summary-bg);color:var(--summary-text);font-weight:600;border-top:2px solid var(--summary-border);}
+.daily-table th:first-child,.daily-table td:first-child{min-width:220px;width:220px;}
+
+.scroll-hint{font-size:11px;color:var(--text-3);text-align:right;margin-bottom:6px;}
+
+/* DESKTOP */
+.root.mode-desktop .controls{grid-template-columns:1fr 1fr 1fr;}
+.root.mode-desktop .cards{grid-template-columns:repeat(3,1fr);}
+.root.mode-desktop .card{display:flex;flex-direction:column;padding:12px 14px;}
+.root.mode-desktop .card-period{margin-bottom:9px;margin-right:0;}
+.root.mode-desktop .card-row{flex-direction:row;padding:4px 0;border-left:none!important;}
+.root.mode-desktop .card-row+.card-row{border-top:1px solid var(--border)!important;}
+.root.mode-desktop .card-label{font-size:12px;}
+.root.mode-desktop .card-value{font-size:15px;}
+.root.mode-desktop .landscape-banner{display:none!important;}
+.root.mode-desktop .scroll-hint{display:none;}
+.root.mode-desktop .note-giorni .formule{grid-template-columns:repeat(4,1fr);}
+/* MOBILE */
+.root.mode-mobile .controls{grid-template-columns:1fr 1fr;}
+.root.mode-mobile .controls .field:last-child{grid-column:1/-1;}
+.root.mode-mobile .cards{grid-template-columns:1fr;}
+.root.mode-mobile .card{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:0;padding:10px 14px;}
+.root.mode-mobile .card-period{font-size:10px;margin-bottom:0;margin-right:12px;white-space:nowrap;}
+.root.mode-mobile .card-row{padding:0 8px;flex-direction:column;align-items:center;gap:1px;border-top:none!important;}
+.root.mode-mobile .card-row+.card-row{border-left:1px solid var(--border)!important;border-top:none!important;}
+.root.mode-mobile .card-label{font-size:10px;}
+.root.mode-mobile .card-value{font-size:13px;}
+.root.mode-mobile .landscape-banner{display:flex;}
+.root.mode-mobile .scroll-hint{display:block;}
+</style>
+
+<div class="root mode-desktop" id="root">
+
+  <div class="landscape-banner" id="landscape-banner">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/></svg>
+    <span>Per una migliore esperienza, ruota il telefono in orizzontale (modalità landscape).</span>
+    <button class="banner-close" onclick="document.getElementById('landscape-banner').style.display='none'">×</button>
+  </div>
+
+  <div class="header">
+    <span class="header-title">Simulatore interessi liquidità</span>
+    <div class="header-toggles">
+      <div class="toggle-group" onclick="toggleLayout()">
+        <span id="layout-label">Desktop</span>
+        <div class="toggle-track" id="layout-track"><div class="toggle-thumb"></div></div>
+      </div>
+      <div class="toggle-group" onclick="toggleTheme()">
+        <span id="theme-label">Light</span>
+        <div class="toggle-track" id="theme-track"><div class="toggle-thumb"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="field"><label>Saldo iniziale (€)</label><input type="number" id="saldo" value="20000" min="0" step="100" inputmode="decimal"></div>
+    <div class="field"><label>Tasso lordo (%)</label><input type="number" id="tasso" value="2" min="0" max="20" step="0.1" inputmode="decimal"></div>
+    <div class="field">
+      <label>Data di partenza</label>
+      <input type="date" id="dataPartenza">
+      <div class="field-hint" id="bisestile-hint">anno standard · 365 giorni</div>
+    </div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <div class="note" id="nota"></div>
+  <div class="note-giorni" id="nota-giorni"></div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tbtn-mensile" onclick="switchTab('mensile')">Riepilogo mensile</button>
+    <button class="tab-btn" id="tbtn-giornaliero" onclick="switchTab('giornaliero')">Dettaglio giornaliero</button>
+  </div>
+
+  <div id="tab-mensile" class="tab-panel active">
+    <div class="scroll-hint">← scorri per vedere tutto →</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Mese</th><th>Saldo inizio</th>
+          <th id="th-lordo-m">Int. lordo</th>
+          <th>Ritenuta 26%</th>
+          <th id="th-netto-m">Int. netto</th>
+          <th>Saldo fine</th>
+        </tr></thead>
+        <tbody id="tbody-mensile"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab-giornaliero" class="tab-panel">
+    <div class="opt-row">
+      <input type="checkbox" id="saldoCrescente">
+      <label for="saldoCrescente">Saldo progressivo giornaliero — spuntare per visualizzare l'incremento del saldo giorno per giorno, applicando l'interesse giornaliero al saldo aggiornato. Di default il saldo rimane fisso per tutto il mese e si aggiorna il 1° del mese successivo, quando gli interessi maturati vengono accreditati.</label>
+    </div>
+    <div class="days-control">
+      <span class="dc-label">Righe visibili:</span>
+      <div class="check-group">
+        <input type="checkbox" id="mostraTutti">
+        <label for="mostraTutti">Mostra tutti</label>
+      </div>
+      <input type="number" id="numGiorni" value="10" min="1" max="31">
+      <span class="dc-hint">scorri nella tabella per vedere gli altri giorni</span>
+    </div>
+    <div class="month-tabs-bar" id="month-tabs-bar"></div>
+    <div class="scroll-hint">← scorri per vedere tutto →</div>
+    <div id="month-panels"></div>
+  </div>
+
+</div>
+
+<script>
+const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const MESI_S=['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+const fmt2=v=>'€\u202f'+v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt4=v=>'€\u202f'+v.toLocaleString('it-IT',{minimumFractionDigits:4,maximumFractionDigits:4});
+const fmtPct=v=>v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+function daysInMonth(y,m){return new Date(y,m+1,0).getDate();}
+function isLeapYear(y){return(y%4===0&&y%100!==0)||(y%400===0);}
+
+// prossimi anni bisestili
+function nextLeapYears(from,count){
+  const res=[];let y=from;
+  while(res.length<count){if(isLeapYear(y))res.push(y);y++;}
+  return res;
+}
+
+document.getElementById('dataPartenza').value=new Date().toISOString().slice(0,10);
+
+let isDark=false,isMobile=false;
+function toggleTheme(){
+  isDark=!isDark;
+  document.getElementById('root').setAttribute('data-theme',isDark?'dark':'');
+  document.getElementById('theme-track').classList.toggle('on',isDark);
+  document.getElementById('theme-label').textContent=isDark?'Dark':'Light';
+}
+function toggleLayout(){
+  isMobile=!isMobile;
+  const r=document.getElementById('root');
+  r.classList.toggle('mode-desktop',!isMobile);
+  r.classList.toggle('mode-mobile',isMobile);
+  document.getElementById('layout-track').classList.toggle('on',isMobile);
+  document.getElementById('layout-label').textContent=isMobile?'Mobile':'Desktop';
+}
+function switchTab(name){
+  ['mensile','giornaliero'].forEach(n=>{
+    document.getElementById('tab-'+n).classList.toggle('active',n===name);
+    document.getElementById('tbtn-'+n).classList.toggle('active',n===name);
+  });
+}
+function switchMonth(idx){
+  document.querySelectorAll('.month-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.month-tab-btn').forEach(b=>b.classList.remove('active'));
+  const p=document.getElementById('mpanel-'+idx),b=document.getElementById('mbtn-'+idx);
+  if(p)p.classList.add('active');
+  if(b)b.classList.add('active');
+}
+
+document.getElementById('mostraTutti').addEventListener('change',function(){
+  document.getElementById('numGiorni').disabled=this.checked;
+  calc();
+});
+
+function calc(){
+  const saldo0=parseFloat(document.getElementById('saldo').value)||0;
+  const tasso=parseFloat(document.getElementById('tasso').value)||0;
+  const dp=document.getElementById('dataPartenza').value;
+  const dataPartenza=dp?new Date(dp):new Date();
+  const saldoCrescente=document.getElementById('saldoCrescente').checked;
+  const mostraTutti=document.getElementById('mostraTutti').checked;
+  const numGiorni=mostraTutti?999:Math.max(1,parseInt(document.getElementById('numGiorni').value)||10);
+  const ritenuta=0.26;
+  const year=dataPartenza.getFullYear();
+  const leap=isLeapYear(year);
+  const yearDays=leap?366:365;
+  const startMonth=dataPartenza.getMonth();
+  const startDay=dataPartenza.getDate();
+  const dailyRate=tasso/100/yearDays;
+  const tassoNetto=tasso*(1-ritenuta);
+  const ROW_H=37;
+
+  // bisestile hint
+  const hint=document.getElementById('bisestile-hint');
+  if(leap){
+    hint.textContent=`⚡ Anno bisestile · 366 giorni`;
+    hint.classList.add('bisestile');
+  } else {
+    hint.textContent=`anno standard · ${yearDays} giorni`;
+    hint.classList.remove('bisestile');
+  }
+
+  // cards
+  const gL=saldo0*dailyRate,gN=gL*(1-ritenuta);
+  const mL=saldo0*tasso/100/12,mN=mL*(1-ritenuta);
+  const aL=saldo0*tasso/100,aN=aL*(1-ritenuta);
+  document.getElementById('cards').innerHTML=`
+    <div class="card"><div class="card-period">Giornaliero</div>
+      <div class="card-row"><span class="card-label">Lordo</span><span class="card-value">${fmt4(gL)}</span></div>
+      <div class="card-row"><span class="card-label">Netto</span><span class="card-value netto">${fmt4(gN)}</span></div>
+    </div>
+    <div class="card"><div class="card-period">Mensile</div>
+      <div class="card-row"><span class="card-label">Lordo</span><span class="card-value">${fmt2(mL)}</span></div>
+      <div class="card-row"><span class="card-label">Netto</span><span class="card-value netto">${fmt2(mN)}</span></div>
+    </div>
+    <div class="card"><div class="card-period">Annuale</div>
+      <div class="card-row"><span class="card-label">Lordo</span><span class="card-value">${fmt2(aL)}</span></div>
+      <div class="card-row"><span class="card-label">Netto</span><span class="card-value netto">${fmt2(aN)}</span></div>
+    </div>`;
+
+  document.getElementById('nota').innerHTML=`
+    <p>Ritenuta fiscale del 26% applicata su ogni accredito mensile (cioè sull'interesse <strong>lordo</strong> maturato).</p>
+    <p>Tasso netto effettivo: <strong>${fmtPct(tassoNetto)}</strong> annuo &mdash; calcolato come: tasso lordo ${fmtPct(tasso)} &times; (1 &minus; 26%) = ${fmtPct(tassoNetto)}.</p>
+    <p>Interesse composto: gli interessi netti vengono aggiunti al saldo ogni mese e si sommano alla cifra investita, incrementando progressivamente il rendimento nel tempo. Su orizzonti lunghi questo effetto diventa significativo.</p>`;
+
+  // nota giorni
+  const leapYears=nextLeapYears(new Date().getFullYear(),6);
+  const leapTags=leapYears.map(y=>`<span class="leap-tag${y===year&&leap?' active':''}">${y}</span>`).join('');
+  document.getElementById('nota-giorni').innerHTML=`
+    <p>L'interesse mensile viene calcolato sui <strong>giorni reali del mese</strong>, non su una media fissa di 30 giorni. Questo spiega perché mesi come settembre e novembre (30 giorni) rendono leggermente meno di ottobre o dicembre (31 giorni), anche a parità di saldo.</p>
+    <div class="formule">
+      <span>saldo × ${fmtPct(tasso)} ÷ ${yearDays} × 28</span>
+      <span>saldo × ${fmtPct(tasso)} ÷ ${yearDays} × 29</span>
+      <span>saldo × ${fmtPct(tasso)} ÷ ${yearDays} × 30</span>
+      <span>saldo × ${fmtPct(tasso)} ÷ ${yearDays} × 31</span>
+    </div>
+    <div class="bisestile-note">
+      <strong>⚡ Anni bisestili (366 giorni):</strong> il divisore diventa 366 anziché 365, quindi ogni giorno vale leggermente meno. Tuttavia febbraio guadagna un giorno extra (29 giorni invece di 28), rendendo di più rispetto a un anno normale. I prossimi anni bisestili:
+      <div class="leap-years">${leapTags}</div>
+    </div>`;
+
+  document.getElementById('th-lordo-m').textContent=`Int. lordo (${fmtPct(tasso)})`;
+  document.getElementById('th-netto-m').textContent=`Int. netto (${fmtPct(tassoNetto)})`;
+
+  // month data
+  let monthData=[],runSaldo=saldo0;
+  for(let mi=0;mi<12;mi++){
+    const days=daysInMonth(year,mi);
+    const isDisabled=mi<startMonth;
+    const firstActiveDay=mi===startMonth?startDay:1;
+    const activeDays=isDisabled?0:(days-firstActiveDay+1);
+    const saldoInizio=runSaldo;
+    const lordo=isDisabled?0:saldoInizio*dailyRate*activeDays;
+    const rit=lordo*ritenuta,netto=lordo-rit;
+    monthData.push({mi,days,isDisabled,firstActiveDay,activeDays,saldoInizio,lordo,rit,netto,saldoFine:saldoInizio+netto});
+    if(!isDisabled)runSaldo=saldoInizio+netto;
+  }
+
+  const totLordo=monthData.reduce((a,d)=>a+d.lordo,0);
+  const totRit=monthData.reduce((a,d)=>a+d.rit,0);
+  const totNetto=monthData.reduce((a,d)=>a+d.netto,0);
+  const saldoFinale=saldo0+totNetto;
+  const lastActive=monthData.reduce((last,d,i)=>(!d.isDisabled?i:last),-1);
+
+  document.getElementById('tbody-mensile').innerHTML=monthData.map((d,i)=>{
+    const isLast=(i===lastActive);
+    const cls=d.isDisabled?'disabled-row':(isLast?'highlight-row':'');
+    const saldoFineTxt=isLast
+      ?`${fmt2(d.saldoFine)} <span style="font-size:11px;opacity:0.8">(+${fmt2(totNetto)} netti in tutto l'anno)</span>`
+      :(d.isDisabled?'—':fmt2(d.saldoFine));
+    return `<tr class="${cls}">
+      <td>${MESI[d.mi]}</td>
+      <td>${d.isDisabled?'—':fmt2(d.saldoInizio)}</td>
+      <td>${d.isDisabled?'—':fmt2(d.lordo)}</td>
+      <td>${d.isDisabled?'—':'−'+fmt2(d.rit)}</td>
+      <td>${d.isDisabled?'—':fmt2(d.netto)}</td>
+      <td>${saldoFineTxt}</td>
+    </tr>`;
+  }).join('')+
+  `<tr class="summary-row">
+    <td>Guadagno annuo</td>
+    <td>${fmt2(saldo0)}</td>
+    <td>${fmt2(totLordo)}</td>
+    <td>−${fmt2(totRit)}</td>
+    <td>${fmt2(totNetto)}</td>
+    <td>${fmt2(saldoFinale)}</td>
+  </tr>`;
+
+  document.getElementById('month-tabs-bar').innerHTML=MESI_S.map((m,i)=>
+    `<button class="month-tab-btn${monthData[i].isDisabled?' disabled-month':''}${i===startMonth?' active':''}" id="mbtn-${i}" onclick="${monthData[i].isDisabled?'void 0':'switchMonth('+i+')'}">${m}</button>`
+  ).join('');
+
+  const tbodyMaxH=mostraTutti?'none':(numGiorni*ROW_H)+'px';
+  document.getElementById('month-panels').innerHTML=monthData.map((d,mi)=>{
+    let rows='';
+    if(d.isDisabled){
+      rows=`<tr><td colspan="5" style="text-align:center;padding:2rem 0;color:var(--text-3);">Mese precedente alla data di partenza</td></tr>`;
+    } else {
+      let topRow='';
+      if(mi>startMonth){
+        const prev=monthData[mi-1];
+        topRow=`<tr class="month-end-row">
+          <td>${String(d.firstActiveDay).padStart(2,'0')}/${String(mi+1).padStart(2,'0')}/${year} — saldo aggiornato</td>
+          <td colspan="4">${fmt2(d.saldoInizio)} <span style="font-size:11px;opacity:0.75">(+${fmt2(prev.netto)} netti accreditati da ${MESI[prev.mi]})</span></td>
+        </tr>`;
+      }
+      let daySaldo=d.saldoInizio;
+      let dayRows='';
+      for(let day=1;day<=d.days;day++){
+        const isActive=day>=d.firstActiveDay;
+        const lD=isActive?daySaldo*dailyRate:0;
+        const rD=lD*ritenuta,nD=lD-rD;
+        const dd=String(day).padStart(2,'0'),mm=String(mi+1).padStart(2,'0');
+        dayRows+=`<tr class="${isActive?'':'disabled-row'}">
+          <td>${dd}/${mm}/${year}</td>
+          <td>${fmt2(daySaldo)}</td>
+          <td>${isActive?fmt4(lD):'—'}</td>
+          <td>${isActive?'−'+fmt4(rD):'—'}</td>
+          <td>${isActive?fmt4(nD):'—'}</td>
+        </tr>`;
+        if(saldoCrescente&&isActive)daySaldo+=nD;
+      }
+      let botRow='';
+      if(mi<11){
+        const nm=String(mi+2).padStart(2,'0');
+        botRow=`<tr class="month-end-row">
+          <td>01/${nm}/${year} — nuovo saldo</td>
+          <td colspan="4">${fmt2(d.saldoFine)} <span style="font-size:11px;opacity:0.75">(+${fmt2(d.netto)} netti accreditati)</span></td>
+        </tr>`;
+      }
+      rows=topRow+dayRows+botRow;
+    }
+    const tbodyStyle=mostraTutti?'':'max-height:'+tbodyMaxH+';';
+    return `<div class="month-panel${mi===startMonth?' active':''}" id="mpanel-${mi}">
+      <div class="month-heading">${MESI[mi]} ${year}</div>
+      <div class="table-wrap scrollable-rows">
+        <table class="daily-table">
+          <thead><tr>
+            <th>Data</th><th>Saldo</th>
+            <th>Int. lordo (${fmtPct(tasso)})</th>
+            <th>Ritenuta 26%</th>
+            <th>Int. netto (${fmtPct(tassoNetto)})</th>
+          </tr></thead>
+          <tbody style="${tbodyStyle}">${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+calc();
+['saldo','tasso','dataPartenza','numGiorni'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.getElementById('saldoCrescente').addEventListener('change',calc);
+</script>
